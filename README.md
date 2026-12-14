@@ -18,15 +18,23 @@ Heat pump  <-->  Tuya cloud  <-->  nirvana2mqtt  <-->  MQTT broker  <-->  Home A
 
 ## Compatibility
 
-Tested on a Nirvana Confort -30 °C 12 000 BTU (ZMSB-*-USHHCR2 series), Tuya product ID `nn2ooaacswz6uyi0`.
+| Model | Size | Status |
+|---|---|---|
+| Nirvana Confort -30 °C `ZMSB-12HVT-USHHCR2` | 12 000 BTU | Tested |
+| Nirvana Confort -30 °C `ZMSB-18HVT-USHHCR2` | 18 000 BTU | Untested, expected to work |
+| Nirvana Confort -30 °C `ZMSB-24HVT-USHHCR2` | 24 000 BTU | Untested, expected to work |
 
-Other Tuya air conditioners that use the same data points (`temp_set`, `fan_speed_enum`, `gear_vertical`…) will likely work. The full list for this unit is in [dp_map.json](dp_map.json).
+The three sizes belong to the same series and use the same Wi-Fi module and Smart Life app, so they should behave the same. Set `UNIT_BTU` to your size for the power estimate.
+
+Units sold under the **Zero** brand with near-identical model numbers (`ZMSB-…-USHHCR2`, `ZMSB-…-USHHR2`) may also work, as may any Tuya air conditioner using the same data points (`temp_set`, `fan_speed_enum`, `gear_vertical`…). The full list for the tested unit is in [dp_map.json](dp_map.json); its Tuya product ID is `nn2ooaacswz6uyi0`.
+
+If you try another model, please open an issue with the result.
 
 ## Requirements
 
 - Docker with Compose.
 - An MQTT broker already connected to Home Assistant (for example Mosquitto).
-- The heat pump paired in the **Smart Life** or **Tuya Smart** phone app.
+- The heat pump paired in the **Smart Life** phone app (the one Nirvana ships it with).
 - A free Tuya developer account.
 
 ## Tuya setup
@@ -34,7 +42,7 @@ Other Tuya air conditioners that use the same data points (`temp_set`, `fan_spee
 1. Sign up at [platform.tuya.com](https://platform.tuya.com).
 2. **Cloud → Development → Create Cloud Project.** Pick *Smart Home* as the development method and the **data center of your app account's region** (Western America for Canada and the US).
 3. When asked for API services, keep **IoT Core** and **Authorization Token Management**.
-4. Open the project → **Devices → Link App Account → Add App Account**. Scan the QR code from the phone app (*Me* tab → scan icon). Your heat pump now appears in the device list.
+4. Open the project → **Devices → Link App Account → Add App Account**. Scan the QR code from the Smart Life app (*Me* tab → scan icon). Your heat pump now appears in the device list.
 5. Note three values:
    - **Device ID**: in the device list.
    - **Access ID / Client ID** and **Access Secret / Client Secret**: on the project *Overview* tab.
